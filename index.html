@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everyday Athlete — Client Dashboard</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+:root{--bg-primary:#ffffff;--bg-secondary:#f7f7f5;--bg-tertiary:#f0ede8;--text-primary:#1a1a18;--text-secondary:#5f5e5a;--text-tertiary:#99978f;--bt:rgba(0,0,0,0.12);--bs:rgba(0,0,0,0.20);--bp:rgba(0,0,0,0.30);--rmd:8px;--rlg:12px;--font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg-primary:#1e1e1c;--bg-secondary:#2a2a28;--bg-tertiary:#323230;--text-primary:#f0ede8;--text-secondary:#a8a49c;--text-tertiary:#6e6c66;--bt:rgba(255,255,255,0.10);--bs:rgba(255,255,255,0.18);--bp:rgba(255,255,255,0.28)}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);font-size:13px;background:var(--bg-tertiary);color:var(--text-primary);min-height:100vh}
+.app{max-width:780px;margin:0 auto;padding:16px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:11px 16px;background:var(--bg-primary);border-radius:var(--rlg);border:0.5px solid var(--bt)}
+.topbar-title{font-size:15px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px}
+.sf{font-size:11px;color:var(--text-tertiary);opacity:0;transition:opacity .2s}.sf.show{opacity:1}
+.nav{display:flex;gap:3px;margin-bottom:14px;background:var(--bg-primary);border-radius:var(--rlg);border:0.5px solid var(--bt);padding:5px;flex-wrap:wrap}
+.nb{flex:1;padding:6px 6px;border-radius:var(--rmd);border:none;background:transparent;font-size:11px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:all .12s;text-align:center;white-space:nowrap}
+.nb.on{background:var(--bg-secondary);color:var(--text-primary)}.nb:hover:not(.on){color:var(--text-primary)}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--bg-primary);border:0.5px solid var(--bt);border-radius:var(--rlg);padding:1rem 1.25rem;margin-bottom:10px}
+.cf{background:var(--bg-primary);border:0.5px solid var(--bt);border-radius:var(--rlg);margin-bottom:10px;overflow:hidden}
+.ch{font-size:11px;font-weight:500;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.05em;padding:9px 14px 8px;border-bottom:0.5px solid var(--bt);background:var(--bg-secondary)}
+.sl{font-size:11px;font-weight:500;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;margin-top:1.25rem}.sl:first-child{margin-top:0}
+.bdg{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.bb{background:#E6F1FB;color:#0C447C}.bp{background:#EEEDFE;color:#3C3489}.bt2{background:#E1F5EE;color:#085041}.ba{background:#FAEEDA;color:#633806}.bgr{background:#F1EFE8;color:#444441}
+.row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--bt)}.row:last-child{border-bottom:none}
+.rl{font-weight:500;color:var(--text-primary);min-width:110px;flex-shrink:0;font-size:12px}
+.rv{color:var(--text-secondary);line-height:1.5;font-size:12px}
+.ri{font-size:14px;color:var(--text-tertiary);flex-shrink:0;margin-top:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fi{font-size:12px;height:32px;border-radius:var(--rmd);border:0.5px solid var(--bs);padding:0 8px;background:var(--bg-primary);color:var(--text-primary)}
+.add-form{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
+.add-form input[type=text]{width:130px}.add-form input[type=number]{width:70px}.add-form select{width:110px}
+.abtn{padding:0 12px;height:32px;font-size:12px;border-radius:var(--rmd);border:0.5px solid var(--bs);background:transparent;color:var(--text-secondary);cursor:pointer}
+.abtn:hover{background:var(--bg-secondary);color:var(--text-primary)}
+.cr{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg-primary);border:0.5px solid var(--bt);border-radius:var(--rmd);cursor:pointer;transition:all .12s;margin-bottom:5px}
+.cr:hover,.cr.active{background:var(--bg-secondary);border-color:var(--bp)}
+.cav{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.pav{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0}
+.stat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.stat{background:var(--bg-secondary);border-radius:var(--rmd);padding:7px 9px}
+.stat-l{font-size:11px;color:var(--text-tertiary);margin-bottom:2px}.stat-v{font-size:13px;font-weight:500;color:var(--text-primary)}
+.ptab-row{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}
+.ptab{padding:4px 11px;border-radius:20px;border:0.5px solid var(--bs);background:transparent;font-size:11px;font-weight:500;color:var(--text-secondary);cursor:pointer}
+.ptab.on{background:var(--bg-secondary);color:var(--text-primary);border-color:var(--bp)}
+.psec{display:none}.psec.on{display:block}
+.na{width:100%;border-radius:var(--rmd);border:0.5px solid var(--bs);padding:8px 10px;font-size:12px;color:var(--text-primary);background:var(--bg-primary);resize:vertical;min-height:54px;font-family:var(--font)}
+.ci{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--bt);cursor:pointer}.ci:last-child{border-bottom:none}
+.cb{width:15px;height:15px;border-radius:3px;border:1.5px solid var(--bs);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.cb.done{background:#1D9E75;border-color:#1D9E75}
+.cl{font-size:12px;color:var(--text-primary);line-height:1.4}.ci.ticked .cl{color:var(--text-tertiary);text-decoration:line-through}
+.pp-wrap{display:flex;gap:3px}.pp{flex:1;height:3px;border-radius:2px;background:var(--bt)}.pp.done{background:#1D9E75}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pc{background:var(--bg-primary);border:0.5px solid var(--bt);border-radius:var(--rlg);padding:11px 13px;cursor:pointer;transition:border-color .12s}
+.pc:hover,.pc.exp{border-color:var(--bp)}.pc.exp{background:var(--bg-secondary)}
+.pc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.pc-title{font-size:12px;font-weight:500;color:var(--text-primary)}
+.pc-chev{font-size:13px;color:var(--text-tertiary);transition:transform .2s}.pc.exp .pc-chev{transform:rotate(180deg)}
+.pbw{height:3px;background:var(--bt);border-radius:2px;overflow:hidden;flex:1}.pbf{height:100%;border-radius:2px;background:#1D9E75;transition:width .3s}
+.le{display:none;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--bt)}.pc.exp .le{display:block}
+.rung{display:flex;align-items:stretch}
+.rll{display:flex;flex-direction:column;align-items:center;width:20px;flex-shrink:0}
+.rld{width:9px;height:9px;border-radius:50%;border:2px solid;flex-shrink:0;margin-top:10px;z-index:1}
+.rln{width:2px;flex:1;min-height:6px}.rung:last-child .rln{display:none}
+.rlb{flex:1;padding:6px 0 9px 9px;border-bottom:0.5px solid var(--bt)}.rung:last-child .rlb{border-bottom:none;padding-bottom:2px}
+.rlt{font-size:12px;font-weight:500;margin-bottom:1px}.rls{font-size:11px;margin-bottom:4px}
+.rle{font-size:11px;color:var(--text-tertiary);line-height:1.4}.rle strong{color:var(--text-secondary);font-weight:500}
+.wb{background:var(--bg-primary);border:0.5px solid var(--bt);border-radius:var(--rmd);padding:10px 12px;margin-top:6px}
+.wbr{display:flex;align-items:center;gap:8px;margin-bottom:6px}.wbr:last-child{margin-bottom:0}
+.wbl{font-size:11px;color:var(--text-tertiary);min-width:110px;flex-shrink:0}
+.wbi input{width:72px;font-size:12px;height:28px;border-radius:var(--rmd);border:0.5px solid var(--bs);padding:0 8px;background:var(--bg-primary);color:var(--text-primary);text-align:center}
+.wbd{height:0.5px;background:var(--bt);margin:8px 0}
+.cr2{display:flex;align-items:center;justify-content:space-between;padding:3px 0}
+.crl{font-size:11px;color:var(--text-secondary)}.crv{font-size:13px;font-weight:500}
+.cbo{color:#185FA5}.cnx{color:#1D9E75}.cn{font-size:11px;color:var(--text-tertiary);font-style:italic;margin-top:4px}
+.mb{display:flex;gap:5px;margin-top:8px}
+.mbt{padding:3px 9px;font-size:11px;border-radius:var(--rmd);border:0.5px solid var(--bs);background:transparent;color:var(--text-secondary);cursor:pointer}
+.mbt:hover{background:var(--bg-secondary)}.mbt.up{border-color:#1D9E75;color:#0F6E56}.mbt.up:hover{background:#E1F5EE}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sc{border:0.5px solid var(--bt);border-radius:var(--rmd);padding:10px 12px;background:var(--bg-primary)}
+.st{font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.sd{font-size:11px;color:var(--text-secondary);line-height:1.45;margin-bottom:5px}
+.sa{font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;display:inline-block}
+.wr{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--bt);font-size:12px}.wr:last-child{border-bottom:none}
+.wn{font-weight:500;color:var(--text-primary);min-width:46px;flex-shrink:0}.wf{min-width:72px;flex-shrink:0}
+.wc{color:var(--text-secondary);flex:1}.wa{color:var(--text-tertiary);flex:1;font-size:11px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.tc{background:var(--bg-primary);border:0.5px solid var(--bt);border-radius:var(--rlg);overflow:hidden}
+.tch{padding:8px 12px;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;border-bottom:0.5px solid var(--bt)}
+.tch.tf{background:#E6F1FB;color:#0C447C}.tch.tp{background:#EEEDFE;color:#3C3489}
+.titem{padding:10px 12px;border-bottom:0.5px solid var(--bt)}.titem:last-child{border-bottom:none}
+.tpat{font-size:10px;font-weight:500;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.tex{font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:2px}
+.tw{font-size:13px;font-weight:500}.tw.fw{color:#185FA5}.tw.pw{color:#534AB7}
+.tsb{font-size:11px;color:var(--text-tertiary);margin-top:1px}
+.pr{display:flex;align-items:stretch;border-bottom:0.5px solid var(--bt)}.pr:last-child{border-bottom:none}
+.pb{width:4px;flex-shrink:0}.pi{flex:1;padding:12px 14px}
+.tb{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px}
+.tf2{background:#E6F1FB;color:#0C447C}.ti2{background:#FAEEDA;color:#633806}.tp2{background:#E1F5EE;color:#085041}.ta2{background:#EEEDFE;color:#3C3489}.ts2{background:#F1EFE8;color:#444441}
+.ptit{font-size:14px;font-weight:500;color:var(--text-primary);margin-bottom:10px}
+.pnote{font-size:11px;color:var(--text-tertiary);font-style:italic;margin-bottom:10px;padding:6px 10px;background:var(--bg-secondary);border-radius:var(--rmd)}
+.tbox{background:var(--bg-secondary);border-radius:var(--rmd);padding:10px 12px;margin-bottom:10px}
+.tv{font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:3px}.tn{font-size:11px;color:var(--text-secondary);line-height:1.45}
+.bl{font-size:11px;font-weight:500;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.cl2{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
+.cr3{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-secondary);line-height:1.45}
+.ck{font-size:14px;color:#1D9E75;flex-shrink:0;margin-top:1px}
+.ar{display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--bg-secondary);border-top:0.5px solid var(--bt)}
+.an{font-size:11px;font-weight:500;color:var(--text-primary)}.al{font-size:11px;color:var(--text-tertiary)}
+.delbtn{font-size:11px;color:var(--text-tertiary);background:none;border:none;cursor:pointer;padding:2px 5px;border-radius:4px;margin-left:auto}
+
+.spider-card{background:var(--bg-primary);border:0.5px solid var(--bt);border-radius:var(--rlg);padding:1rem 1.25rem;margin-bottom:10px}
+.spider-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.spider-title{font-size:13px;font-weight:500;color:var(--text-primary)}
+.spider-tier-label{font-size:11px;font-weight:500;padding:2px 9px;border-radius:20px}
+.spider-wrap{display:flex;align-items:flex-start;gap:16px}
+.spider-svg-wrap{flex-shrink:0}
+.spider-legend{flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.spider-leg-row{display:flex;align-items:center;gap:8px}
+.spider-leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.spider-leg-label{font-size:11px;color:var(--text-secondary);flex:1}
+.spider-leg-tier{font-size:11px;font-weight:500}
+.spider-leg-pct{font-size:10px;color:var(--text-tertiary);margin-left:2px}
+
+.mv-card{background:var(--bg-primary);border:0.5px solid var(--bt);border-radius:var(--rlg);margin-bottom:10px;overflow:hidden}
+.mv-head{font-size:12px;font-weight:500;color:var(--text-primary);padding:9px 14px 8px;background:var(--bg-secondary);border-bottom:0.5px solid var(--bt);text-transform:uppercase;letter-spacing:.04em}
+.mv-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.mv-cell{padding:12px 12px;border-right:0.5px solid var(--bt)}.mv-cell:last-child{border-right:none}
+.mv-tier-label{font-size:10px;font-weight:500;padding:2px 7px;border-radius:20px;display:inline-block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.mv-ex{font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:4px;line-height:1.3}
+.mv-val{font-size:14px;font-weight:500;margin-bottom:3px}
+.mv-note{font-size:11px;color:var(--text-tertiary);line-height:1.4}
+.delbtn:hover{color:#A32D2D}
+input,select,textarea{outline:none;font-family:var(--font)}
+input:focus,select:focus,textarea:focus{border-color:var(--bp)!important}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="topbar">
+  <span class="topbar-title"><svg width="32" height="32" viewBox="0 0 200 200" role="img" style="flex-shrink:0">
+<circle cx="100" cy="100" r="98" fill="#1e3a6e"/>
+<circle cx="100" cy="100" r="98" fill="none" stroke="white" stroke-width="3"/>
+<circle cx="100" cy="100" r="90" fill="none" stroke="white" stroke-width="1.5"/>
+<circle cx="100" cy="100" r="58" fill="#1e3a6e"/>
+<circle cx="100" cy="100" r="58" fill="none" stroke="white" stroke-width="2.5"/>
+<defs>
+  <path id="tA" d="M 100,100 m -74,0 a 74,74 0 1,1 148,0" fill="none"/>
+  <path id="bA" d="M 100,100 m -68,0 a 68,68 0 0,0 136,0" fill="none"/>
+</defs>
+<text font-family="Georgia,serif" font-size="15.5" font-weight="700" fill="white" letter-spacing="2"><textPath href="#tA" startOffset="8%">EVERYDAY ATHLETE</textPath></text>
+<text font-family="Georgia,serif" font-size="14" font-weight="700" fill="white" letter-spacing="3"><textPath href="#bA" startOffset="22%">EST. 2018</textPath></text>
+<text x="100" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="48" font-weight="700" fill="white" stroke="#1e3a6e" stroke-width="4" paint-order="stroke">EA</text>
+</svg><span style="margin-left:8px">Everyday Athlete<span style="font-weight:400;color:var(--text-secondary);font-size:12px;display:block;margin-top:-2px">Client Dashboard</span></span></span>
+  <div style="display:flex;align-items:center;gap:8px"><button class="abtn" onclick="exportData()" style="height:26px;font-size:11px;padding:0 10px"><i class="ti ti-download" style="font-size:11px"></i> Backup</button><label class="abtn" style="height:26px;font-size:11px;padding:0 10px;cursor:pointer;display:flex;align-items:center;gap:4px"><i class="ti ti-upload" style="font-size:11px"></i> Restore<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label><span class="sf" id="sf">Saved</span></div>
+</div>
+<div class="nav">
+  <button class="nb on" onclick="showSec('clients',this)"><i class="ti ti-users"></i> Clients</button>
+  <button class="nb" onclick="showSec('signals',this)"><i class="ti ti-eye"></i> Signals</button>
+  <button class="nb" onclick="showSec('block',this)"><i class="ti ti-calendar"></i> Block</button>
+  <button class="nb" onclick="showSec('targets',this)"><i class="ti ti-trophy"></i> Targets</button>
+  <button class="nb" onclick="showSec('progressions',this)"><i class="ti ti-stairs-up"></i> Progressions</button>
+</div>
+
+<div id="clients" class="sec on">
+  <div class="sl">Add client</div>
+  <div class="add-form">
+    <input type="text" id="nn" class="fi" placeholder="Client name">
+    <input type="number" id="nb2" class="fi" placeholder="Current BW (kg)"><input type="number" id="nb3" class="fi" placeholder="Goal BW (kg)">
+    <select id="nf" class="fi"><option value="2">2 days/wk</option><option value="3" selected>3 days/wk</option><option value="4">4 days/wk</option><option value="5">5 days/wk</option></select>
+    <select id="nt" class="fi"><option value="foundational">Foundational</option><option value="performance">Performance</option></select>
+    <button class="abtn" onclick="addClient()"><i class="ti ti-plus"></i> Add</button>
+  </div>
+  <div class="sl">Your clients</div>
+  <div id="client-list"></div>
+  <div id="client-profile" style="display:none">
+    <div class="sl">Profile</div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:0.5px solid var(--bt)">
+        <div class="pav" id="p-av"></div>
+        <div><div style="font-size:14px;font-weight:500;color:var(--text-primary)" id="p-name"></div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px" id="p-sub"></div></div>
+        <button class="delbtn" onclick="deleteClient()"><i class="ti ti-trash"></i></button>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-l">Frequency</div><div class="stat-v" id="p-freq">-</div></div>
+        <div class="stat"><div class="stat-l">Current BW</div><div class="stat-v" id="p-bw2">-</div></div><div class="stat"><div class="stat-l">Goal BW</div><div class="stat-v" id="p-gbw">-</div></div>
+        <div class="stat"><div class="stat-l">Tier</div><div class="stat-v" id="p-tier">-</div></div>
+        <div class="stat"><div class="stat-l">Block/week</div><div class="stat-v" id="p-block">-</div></div>
+      </div>
+      <div class="g2" style="margin-bottom:10px">
+        <div><label style="font-size:11px;color:var(--text-tertiary);display:block;margin-bottom:4px">Current week</label><input type="number" id="e-week" min="1" max="8" class="fi" style="width:70px" oninput="quickSave()"></div>
+        <div><label style="font-size:11px;color:var(--text-tertiary);display:block;margin-bottom:4px">Block number</label><input type="number" id="e-bnum" min="1" max="20" class="fi" style="width:70px" oninput="quickSave()"></div></div><div class="g2" style="margin-bottom:10px"><div><label style="font-size:11px;color:var(--text-tertiary);display:block;margin-bottom:4px">Goal bodyweight (kg)</label><input type="number" id="e-gbw" min="30" max="200" class="fi" style="width:70px" oninput="quickSave()"></div><div style="padding-top:20px"><span style="font-size:11px;color:var(--text-tertiary);line-height:1.5">Targets calculate from goal BW. If no goal BW set, current BW is used.</span></div>
+      </div>
+      <div class="sl">Session notes</div>
+      <textarea class="na" id="p-notes" placeholder="Last session notes, cues, what to progress next..." oninput="noteTimer()"></textarea>
+      <div style="display:flex;justify-content:space-between;margin-top:5px">
+        <span style="font-size:11px;color:var(--text-tertiary)" id="note-saved"></span>
+        <button class="abtn" onclick="saveNote()" style="height:28px;font-size:11px">Save notes</button>
+      </div>
+
+    </div>
+    <div class="sl">Athlete level</div>
+    <div id="xp-card" class="card" style="display:none"></div>
+    <div class="sl">Progression tracker</div>
+    <div class="pg" id="pat-summary"></div>
+  </div>
+</div>
+
+<div id="signals" class="sec">
+  <div class="sl">Read the signal</div>
+  <div class="sg">
+    <div class="sc"><div class="st"><i class="ti ti-trending-up" style="color:#185FA5"></i>Hitting top of range cleanly</div><div class="sd">All sets at the high end, solid form, clearly has reps in reserve.</div><span class="sa" style="background:#E6F1FB;color:#0C447C">Progress load</span></div>
+    <div class="sc"><div class="st"><i class="ti ti-mood-empty" style="color:#534AB7"></i>Going through the motions</div><div class="sd">Performing well but mentally checked out. No buzz, no questions.</div><span class="sa" style="background:#EEEDFE;color:#3C3489">Introduce variation</span></div>
+    <div class="sc"><div class="st"><i class="ti ti-wall" style="color:#854F0B"></i>Same numbers 3+ sessions</div><div class="sd">Not regressing, just stuck. Load and reps not moving.</div><span class="sa" style="background:#FAEEDA;color:#633806">Work the stall</span></div>
+    <div class="sc"><div class="st"><i class="ti ti-star" style="color:#0F6E56"></i>Pattern fully mastered</div><div class="sd">Form dialled, no cues needed. Ready for the next rung.</div><span class="sa" style="background:#E1F5EE;color:#085041">Upgrade variation</span></div>
+    <div class="sc"><div class="st"><i class="ti ti-alert-triangle" style="color:#A32D2D"></i>Form breaking under load</div><div class="sd">Compensations appearing. Load has outrun movement quality.</div><span class="sa" style="background:#FCEBEB;color:#791F1F">Drop load, fix form</span></div>
+    <div class="sc"><div class="st"><i class="ti ti-repeat" style="color:#5F5E5A"></i>Everything fine</div><div class="sd">Mid range, engaged, progressing steadily. No action needed.</div><span class="sa" style="background:#F1EFE8;color:#444441">Stay the course</span></div>
+  </div>
+  <div class="sl">Decision flow</div>
+  <div class="card">
+    <div class="row"><div style="width:18px;height:18px;border-radius:50%;background:var(--bg-secondary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;color:var(--text-tertiary)">1</div><div class="rv"><span style="font-weight:500;color:var(--text-primary)">Hitting top of rep range with 1-2 RIR?</span> Yes - add load (upper +2.5 kg, lower +5 kg). No - step 2.</div></div>
+    <div class="row"><div style="width:18px;height:18px;border-radius:50%;background:var(--bg-secondary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;color:var(--text-tertiary)">2</div><div class="rv"><span style="font-weight:500;color:var(--text-primary)">Stalled 3+ sessions?</span> Add a set. Compress rest 10s. Switch variation. Lighter reset week after 2 weeks stalled.</div></div>
+    <div class="row"><div style="width:18px;height:18px;border-radius:50%;background:var(--bg-secondary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;color:var(--text-tertiary)">3</div><div class="rv"><span style="font-weight:500;color:var(--text-primary)">Form breaking down?</span> Reduce load on that lift. One cue only.</div></div>
+    <div class="row"><div style="width:18px;height:18px;border-radius:50%;background:var(--bg-secondary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;color:var(--text-tertiary)">4</div><div class="rv"><span style="font-weight:500;color:var(--text-primary)">Engagement dropping or pattern mastered?</span> Move them up the ladder - keep the slot, change what fills it.</div></div>
+  </div>
+  <div class="sl">Stall protocol</div>
+  <div class="card">
+    <div class="row"><i class="ti ti-circle-1 ri"></i><span class="rl">Add a set</span><span class="rv">3x8 to 4x8 same load. Volume often breaks a stall first.</span></div>
+    <div class="row"><i class="ti ti-clock ri"></i><span class="rl">Compress rest</span><span class="rv">Reduce rest 10-15s per session. Same load feels harder.</span></div>
+    <div class="row"><i class="ti ti-arrows-shuffle ri"></i><span class="rl">Switch variation</span><span class="rv">Same pattern, next rung. See client progression tracker.</span></div>
+    <div class="row"><i class="ti ti-refresh ri"></i><span class="rl">Lighter reset week</span><span class="rv">60-70% load for one week. Return the following week.</span></div>
+  </div>
+</div>
+
+<div id="block" class="sec">
+
+  <div class="ptab-row" id="block-tabs">
+    <button class="ptab on" onclick="showBlock('bvol',this)">Volume block</button>
+    <button class="ptab" onclick="showBlock('bstr',this)">Strength block</button>
+    <button class="ptab" onclick="showBlock('brule',this)">Core rule</button>
+    <button class="ptab" onclick="showBlock('blayout',this)">Session layouts</button>
+  </div>
+
+  <!-- VOLUME BLOCK -->
+  <div id="bvol" class="psec on">
+    <div style="background:#E6F1FB;border-radius:var(--rlg);padding:10px 14px;margin-bottom:10px">
+      <div style="font-size:12px;font-weight:500;color:#0C447C;margin-bottom:2px">Block 1 - Volume (6 weeks)</div>
+      <div style="font-size:11px;color:#185FA5">Straight sets - reps are the signal - load is the reward</div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px">Straight sets throughout. Same weight across all sets - the goal is consistency and building a foundation of volume. Rep range stays between 6-12. When a client hits the top of the range cleanly across all sets, load goes up next session and reps reset to the bottom of the range.</div>
+      <div class="wr" style="border-bottom:0.5px solid var(--bs)">
+        <span class="wn" style="font-size:11px;color:var(--text-tertiary)">Week</span>
+        <span class="wf" style="font-size:11px;color:var(--text-tertiary)">Focus</span>
+        <span class="wc" style="font-size:11px;color:var(--text-tertiary)">Compounds - 3 straight sets</span>
+        <span class="wa" style="font-size:11px;color:var(--text-tertiary)">Accessories</span>
+      </div>
+      <div class="wr"><span class="wn"><span class="bdg bb">1</span></span><span class="wf" style="font-weight:500;color:var(--text-primary)">Establish</span><span class="wc">3x6-8 - find a challenging but manageable load - form focus</span><span class="wa">3x10-12 - 1-2 RIR</span></div>
+      <div class="wr"><span class="wn"><span class="bdg bb">2</span></span><span class="wf" style="font-weight:500;color:var(--text-primary)">Build</span><span class="wc">3x6-8 - same load - push reps toward 8 across all sets</span><span class="wa">3x10-12 - last set failure</span></div>
+      <div class="wr"><span class="wn"><span class="bdg bb">3</span></span><span class="wf" style="font-weight:500;color:var(--text-primary)">Build</span><span class="wc">3x8-10 - push reps toward 10 across all sets</span><span class="wa">3x10-12 - last set failure</span></div>
+      <div class="wr"><span class="wn"><span class="bdg bt2">4</span></span><span class="wf" style="font-weight:500;color:var(--text-primary)">Build</span><span class="wc">3x10-12 - push reps toward 12 across all sets</span><span class="wa">3x10-12 - last set failure</span></div>
+      <div class="wr"><span class="wn"><span class="bdg bt2">5</span></span><span class="wf" style="font-weight:500;color:var(--text-primary)">Load jump</span><span class="wc">Hit 3x12 cleanly? Add load - reset to 3x6-8 at new weight</span><span class="wa">3x10-12 - last set failure</span></div>
+      <div class="wr"><span class="wn"><span class="bdg ba">6</span></span><span class="wf" style="font-weight:500;color:var(--text-primary)">Peak</span><span class="wc">3x10-12 at new load - hit cleanly = ready for strength block</span><span class="wa">3x10-12 - last set failure</span></div>
+      <div style="background:var(--bg-secondary);border-radius:var(--rmd);padding:9px 12px;margin-top:10px">
+        <div style="font-size:11px;font-weight:500;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px">Load increase rule</div>
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.55">Hit the top of the rep range across all 3 sets with solid form and 1-2 RIR - upper body +2.5kg, lower body +5kg. Reset reps to bottom of range at new load. If stalling - add a 4th set at same load before increasing weight.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRENGTH BLOCK -->
+  <div id="bstr" class="psec">
+    <div style="background:#EEEDFE;border-radius:var(--rlg);padding:10px 14px;margin-bottom:10px">
+      <div style="font-size:12px;font-weight:500;color:#3C3489;margin-bottom:2px">Block 2 - Strength (6 weeks)</div>
+      <div style="font-size:11px;color:#534AB7">Top set + back offs - reps wave down to a peak</div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px">Load is now the primary driver. Reps wave down week on week toward a peak in weeks 5-6. Back off sets run slightly higher reps than the top set since the load is lower. Accessories stay at 8-12 throughout - compounds take the intensity, accessories keep the volume.</div>
+      <div class="wr" style="border-bottom:0.5px solid var(--bs)">
+        <span class="wn" style="font-size:11px;color:var(--text-tertiary)">Week</span>
+        <span class="wf" style="font-size:11px;color:var(--text-tertiary)">Focus</span>
+        <span class="wc" style="font-size:11px;color:var(--text-tertiary)">Compounds - top set + 2 back offs at 80%</span>
+        <span class="wa" style="font-size:11px;color:var(--text-tertiary)">Accessories</span>
+      </div>
+      <div class="wr"><span class="wn"><span class="bdg bp">1</span></span><span class="wf" style="font-weight:500;color:var(--text-primary)">5s</span><span class="wc">Top set 5 reps - heavier than block 1 peak - 2 back offs at 80% for 6-8 reps</span><span class="wa">3x8-12 - last set failure</span></div>
+      <div class="wr"><span class="wn"><span class="bdg bp">2</span></span><span class="wf" style="font-weight:500;color:var(--text-primary)">5s</span><span class="wc">Top set 5 reps - beat last week - 2 back offs at 80% for 6-8 reps</span><span class="wa">3x8-12 - last set failure</span></div>
+      <div class="wr"><span class="wn"><span class="bdg bp">3</span></span><span class="wf" style="font-weight:500;color:var(--text-primary)">3s</span><span class="wc">Top set 3 reps - heavier than 5s - 2 back offs at 80% for 5-6 reps</span><span class="wa">3x8-12 - last set failure</span></div>
+      <div class="wr"><span class="wn"><span class="bdg bp">4</span></span><span class="wf" style="font-weight:500;color:var(--text-primary)">3s</span><span class="wc">Top set 3 reps - beat last week - 2 back offs at 80% for 5-6 reps</span><span class="wa">3x8-12 - last set failure</span></div>
+      <div class="wr"><span class="wn"><span class="bdg ba">5</span></span><span class="wf" style="font-weight:500;color:var(--text-primary)">Peak</span><span class="wc">Heavy 2-3 rep top set - 2 back offs at 75% for 4-5 reps</span><span class="wa">3x8-10 - technical focus</span></div>
+      <div class="wr"><span class="wn"><span class="bdg ba">6</span></span><span class="wf" style="font-weight:500;color:var(--text-primary)">Peak</span><span class="wc">1-2 rep max top set - 2 back offs at 70% for 3-4 reps</span><span class="wa">3x8-10 - technical focus</span></div>
+      <div style="background:var(--bg-secondary);border-radius:var(--rmd);padding:9px 12px;margin-top:10px">
+        <div style="font-size:11px;font-weight:500;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px">Into the next volume block</div>
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.55">Return to the volume block. Start week 1 heavier than the previous volume block started. The client is stronger - the floor has risen. Swap 1-2 accessories for fresh stimulus. Compounds stay the same until the progression ladder says otherwise.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORE RULE -->
+  <div id="brule" class="psec">
+    <div class="card">
+      <div class="row"><i class="ti ti-trending-up ri"></i><span class="rl">Volume block</span><span class="rv">Straight sets. Same weight all sets. Reps climb toward the top of the range. Hit the top across all sets cleanly = load goes up, reps reset. Simple and repeatable.</span></div>
+      <div class="row"><i class="ti ti-barbell ri"></i><span class="rl">Strength block</span><span class="rv">One heavy top set. Two back offs at 80%. Reps wave down from 5s to 3s to a peak. Load climbs week on week. Converts the volume base into real strength.</span></div>
+      <div class="row"><i class="ti ti-repeat ri"></i><span class="rl">The cycle</span><span class="rv">Volume builds the base. Strength converts it. Each time you return to volume the floor is higher. This is how long-term progress works.</span></div>
+      <div class="row"><i class="ti ti-users ri"></i><span class="rl">All clients</span><span class="rv">Same structure for everyone. Beginners cycle through volume gains faster. Advanced clients take longer. The mechanism is identical - same rule, different speed.</span></div>
+    </div>
+  </div>
+
+  <!-- SESSION LAYOUTS -->
+  <div id="blayout" class="psec">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      <div style="background:#E6F1FB;border-radius:var(--rmd);padding:8px 12px;font-size:11px;color:#185FA5"><strong>Volume:</strong> Compounds = 3 straight sets. Accessories = 3 sets last set failure.</div>
+      <div style="background:#EEEDFE;border-radius:var(--rmd);padding:8px 12px;font-size:11px;color:#534AB7"><strong>Strength:</strong> Compounds = top set + 2 back offs at 80%. Accessories = 3 sets last set failure.</div>
+    </div>
+    <div class="ptab-row" id="freq-tabs">
+      <button class="ptab on" onclick="showFreq('f2',this)">2 days</button>
+      <button class="ptab" onclick="showFreq('f3',this)">3 days</button>
+      <button class="ptab" onclick="showFreq('f4',this)">4 days</button>
+      <button class="ptab" onclick="showFreq('f5',this)">5 days</button>
+    </div>
+    <div id="f2" class="psec on"><div class="g2">
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day A - Full body squat</div>
+        <div class="row"><span class="rl">C1 Squat</span><span class="rv">Goblet squat | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">C2 H push</span><span class="rv">DB bench press | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">A1 H pull</span><span class="rv">Single-arm DB row - last set failure</span></div>
+        <div class="row"><span class="rl">A2 Acc push</span><span class="rv">DB lateral raise - last set failure</span></div>
+        <div class="row"><span class="rl">A3 Core</span><span class="rv">Plank / dead bug - 3 sets</span></div></div>
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day B - Full body hinge</div>
+        <div class="row"><span class="rl">C1 Hinge</span><span class="rv">DB Romanian DL | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">C2 V push</span><span class="rv">DB shoulder press | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">A1 V pull</span><span class="rv">Lat pulldown - last set failure</span></div>
+        <div class="row"><span class="rl">A2 Single leg</span><span class="rv">Split squat - last set failure</span></div>
+        <div class="row"><span class="rl">A3 Core</span><span class="rv">Plank / dead bug - 3 sets</span></div></div>
+    </div></div>
+    <div id="f3" class="psec"><div class="g3">
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day A - Upper</div>
+        <div class="row"><span class="rl">C1 H push</span><span class="rv">DB bench | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">C2 H pull</span><span class="rv">Single-arm row | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">A1 V push</span><span class="rv">DB shoulder press - last set failure</span></div>
+        <div class="row"><span class="rl">A2 V pull</span><span class="rv">Lat pulldown - last set failure</span></div>
+        <div class="row"><span class="rl">A3 Arms</span><span class="rv">Curl / pushdown - last set failure</span></div></div>
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day B - Lower</div>
+        <div class="row"><span class="rl">C1 Squat</span><span class="rv">Goblet squat | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">C2 Hinge</span><span class="rv">DB RDL | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">A1 Single leg</span><span class="rv">Split squat - last set failure</span></div>
+        <div class="row"><span class="rl">A2 Post chain</span><span class="rv">Hip thrust - last set failure</span></div>
+        <div class="row"><span class="rl">A3 Core</span><span class="rv">Plank / dead bug - 3 sets</span></div></div>
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day C - Full body</div>
+        <div class="row"><span class="rl">C1 Variation</span><span class="rv">Goblet squat or DB RDL - moderate</span></div>
+        <div class="row"><span class="rl">A1 Push var</span><span class="rv">Incline DB press - last set failure</span></div>
+        <div class="row"><span class="rl">A2 Pull var</span><span class="rv">Cable row - last set failure</span></div>
+        <div class="row"><span class="rl">A3 Athletic</span><span class="rv">Reverse lunge / box jump</span></div>
+        <div class="row"><span class="rl">A4 Weak point</span><span class="rv">Weakest pattern acc - last set failure</span></div></div>
+    </div></div>
+    <div id="f4" class="psec"><div class="g2">
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day A - Upper 1 strength</div>
+        <div class="row"><span class="rl">C1 H push</span><span class="rv">DB bench | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">C2 H pull</span><span class="rv">Single-arm row | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">A1 V push</span><span class="rv">DB shoulder press - last set failure</span></div>
+        <div class="row"><span class="rl">A2 V pull</span><span class="rv">Lat pulldown - last set failure</span></div>
+        <div class="row"><span class="rl">A3 Arms</span><span class="rv">Curl / pushdown - last set failure</span></div></div>
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day B - Lower 1 strength</div>
+        <div class="row"><span class="rl">C1 Squat</span><span class="rv">Goblet squat | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">C2 Hinge</span><span class="rv">DB RDL | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">A1 Single leg</span><span class="rv">Split squat - last set failure</span></div>
+        <div class="row"><span class="rl">A2 Post chain</span><span class="rv">Hip thrust - last set failure</span></div>
+        <div class="row"><span class="rl">A3 Core</span><span class="rv">Plank / dead bug - 3 sets</span></div></div>
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day C - Upper 2 volume</div>
+        <div class="row"><span class="rl">A1 Push var</span><span class="rv">Incline DB press - last set failure</span></div>
+        <div class="row"><span class="rl">A2 Pull var</span><span class="rv">Cable row - last set failure</span></div>
+        <div class="row"><span class="rl">A3 Shoulder</span><span class="rv">DB lateral raise - last set failure</span></div>
+        <div class="row"><span class="rl">A4 Row var</span><span class="rv">Cable row - last set failure</span></div>
+        <div class="row"><span class="rl">A5 Arms</span><span class="rv">Curl / pushdown - last set failure</span></div></div>
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day D - Lower 2 athletic</div>
+        <div class="row"><span class="rl">C1 Squat var</span><span class="rv">Goblet squat | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">C2 Hinge var</span><span class="rv">Hip thrust | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">A1 Jumps</span><span class="rv">Box jump - 3x5 explosive</span></div>
+        <div class="row"><span class="rl">A2 Glute acc</span><span class="rv">Hip thrust / cable kickback - last set failure</span></div>
+        <div class="row"><span class="rl">A3 Core</span><span class="rv">Plank / dead bug - 3 sets</span></div></div>
+    </div></div>
+    <div id="f5" class="psec"><div class="g2">
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day A - Push</div>
+        <div class="row"><span class="rl">C1 H push</span><span class="rv">DB bench | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">C2 V push</span><span class="rv">DB shoulder press | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">A1-3</span><span class="rv">Acc exercises - last set failure</span></div></div>
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day B - Pull</div>
+        <div class="row"><span class="rl">C1 V pull</span><span class="rv">Lat pulldown | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">C2 H pull</span><span class="rv">Single-arm row | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">A1-3</span><span class="rv">Acc exercises - last set failure</span></div></div>
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day C - Legs</div>
+        <div class="row"><span class="rl">C1 Squat</span><span class="rv">Goblet squat | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">C2 Hinge</span><span class="rv">DB RDL | Vol: 3 straight / Str: top set + 2xBO</span></div>
+        <div class="row"><span class="rl">A1-3</span><span class="rv">Acc exercises - last set failure</span></div></div>
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day D - Upper volume</div>
+        <div class="row"><span class="rl">A1-4</span><span class="rv">Push / pull / shoulder / row var - last set failure</span></div>
+        <div class="row"><span class="rl">A5 Arms</span><span class="rv">Curl / pushdown - last set failure</span></div></div>
+      <div class="card" style="margin-bottom:0"><div style="font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:8px">Day E - Lower athletic</div>
+        <div class="row"><span class="rl">C1 Variation</span><span class="rv">Goblet squat or DB RDL - moderate</span></div>
+        <div class="row"><span class="rl">A1 Jumps</span><span class="rv">Box jump - 3-4x5 explosive</span></div>
+        <div class="row"><span class="rl">A2-3</span><span class="rv">Acc exercises - last set failure</span></div>
+        <div class="row"><span class="rl">A4 Core</span><span class="rv">Plank / dead bug - 3 sets</span></div></div>
+    </div></div>
+  </div>
+
+</div>
+
+<div id="targets" class="sec">
+  <div class="sl">Bodyweight calculator</div>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+      <label style="font-size:12px;color:var(--text-secondary)">Bodyweight (kg)</label>
+      <input type="number" id="bw-calc" min="40" max="200" value="80" class="fi" style="width:72px;text-align:center" oninput="calcT()">
+      <span style="font-size:11px;color:var(--text-tertiary)">or load client — uses goal BW for targets:</span>
+      <select id="bw-sel" class="fi" onchange="loadClientBW()"><option value="">Manual</option></select>
+    </div>
+    <div id="bw-note" style="font-size:11px;color:var(--text-tertiary);margin-bottom:12px;font-style:italic"></div>
+    <div id="tiers-content"></div>
+  </div>
+  <div class="card">
+    <div class="row"><i class="ti ti-info-circle ri"></i><span class="rl">Foundational</span><span class="rv">Graduation criteria - clean reps on the top set, form holds under load.</span></div>
+    <div class="row"><i class="ti ti-trophy ri"></i><span class="rl">Performance</span><span class="rv">Milestone targets across multiple blocks. 1 set, observed naturally on a heavy top set.</span></div>
+    <div class="row"><i class="ti ti-star ri"></i><span class="rl">Celebrate milestones</span><span class="rv">First pull-up. First 1x BW squat. Tell them what it means - clients who feel their progress stay.</span></div>
+  </div>
+</div>
+
+<div id="progressions" class="sec">
+  <div class="ptab-row" id="pat-tabs">
+    <button class="ptab on" onclick="showPat('squat',this)">Squat</button>
+    <button class="ptab" onclick="showPat('hinge',this)">Hinge</button>
+    <button class="ptab" onclick="showPat('hpush',this)">H push</button>
+    <button class="ptab" onclick="showPat('vpush',this)">V push</button>
+    <button class="ptab" onclick="showPat('hpull',this)">H pull</button>
+    <button class="ptab" onclick="showPat('vpull',this)">V pull</button>
+    <button class="ptab" onclick="showPat('unilateral',this)">Unilateral</button>
+  </div>
+  <div id="pat-content"></div>
+</div>
+
+</div>
+<script>
+const SK='pt_coaching_v4';
+let S={clients:[]};
+let AID=null,expPat=null,noteT=null;
+
+const PATS=['squat','hinge','vpush','vpull','hpush','hpull','singleleg'];
+const PL={squat:'Squat',hinge:'Hinge',vpush:'V push',vpull:'V pull',hpush:'H push',hpull:'H pull',singleleg:'Single leg'};
+const PI={squat:'ti-trending-down',hinge:'ti-repeat',vpush:'ti-arrow-up',vpull:'ti-arrow-down',hpush:'ti-arrows-horizontal',hpull:'ti-arrows-horizontal',singleleg:'ti-walk'};
+const isU=p=>['vpush','vpull','hpush','hpull'].includes(p);
+const isBW=p=>p==='singleleg';
+function jkg(p){return(isBW(p)||isU(p))?2.5:5;}
+function r25(n){return Math.round(n/2.5)*2.5;}
+function cw(top,pat){if(!top||top<=0)return null;return{top,bo:r25(top*.80),next:r25(top+jkg(pat)),nbo:r25(r25(top+jkg(pat))*.80)};}
+
+const TL={
+  squat:[
+    {title:'Goblet squat',sub:'Foundation',dot:'#378ADD',bg:'#E6F1FB',earn:'1x10 at 30% BW, form holds'},
+    {title:'Pendulum squat machine',sub:'Intermediate',dot:'#BA7517',bg:'#FAEEDA',earn:'1x5 at 25% BW on machine, depth and control locked in'},
+    {title:'Back squat',sub:'Performance anchor',dot:'#1D9E75',bg:'#E1F5EE',earn:'Beat load each block'},
+    {title:'Front squat',sub:'Advanced',dot:'#534AB7',bg:'#EEEDFE',earn:'1x5 at 0.75x BW, elbows up'},
+  ],
+  hinge:[
+    {title:'DB Romanian DL',sub:'Foundation',dot:'#378ADD',bg:'#E6F1FB',earn:'1x10 at 35% BW total, neutral spine'},
+    {title:'Hip thrust',sub:'Intermediate',dot:'#BA7517',bg:'#FAEEDA',earn:'1x5 at 100% BW, full hip extension'},
+    {title:'Barbell RDL',sub:'Intermediate',dot:'#993C1D',bg:'#FAECE7',earn:'1x5 at 70% BW, bar close to legs'},
+    {title:'Trap bar DL',sub:'Intermediate',dot:'#7F77DD',bg:'#EEEDFE',earn:'1x5 at 100% BW, full lockout'},
+    {title:'Conventional deadlift',sub:'Performance anchor',dot:'#1D9E75',bg:'#E1F5EE',earn:'Beat load each block'},
+  ],
+  vpush:[
+    {title:'DB shoulder press',sub:'Foundation',dot:'#378ADD',bg:'#E6F1FB',earn:'1x10 at 20% BW per hand'},
+    {title:'Landmine press',sub:'Intermediate',dot:'#BA7517',bg:'#FAEEDA',earn:'1x5 at 25% BW on bar'},
+    {title:'Barbell OHP',sub:'Performance anchor',dot:'#1D9E75',bg:'#E1F5EE',earn:'Beat load each block'},
+    {title:'Push press',sub:'Advanced',dot:'#534AB7',bg:'#EEEDFE',earn:'1x5 at 0.75x BW controlled descent'},
+  ],
+  vpull:[
+    {title:'Lat pulldown',sub:'Foundation',dot:'#378ADD',bg:'#E6F1FB',earn:'1x10 at 60% BW stack, lats initiating'},
+    {title:'Banded pull-up',sub:'Intermediate',dot:'#BA7517',bg:'#FAEEDA',earn:'3x5 dead hang, chin clears bar'},
+    {title:'Eccentric and jumping pull-up',sub:'Intermediate',dot:'#993C1D',bg:'#FAECE7',earn:'3x3 each, 3 to 5 sec eccentric'},
+    {title:'Bodyweight pull-up',sub:'Performance',dot:'#1D9E75',bg:'#E1F5EE',earn:'Beat reps each block'},
+    {title:'Weighted pull-up',sub:'Advanced anchor',dot:'#534AB7',bg:'#EEEDFE',earn:'Beat load each block'},
+  ],
+  hpush:[
+    {title:'DB bench press',sub:'Foundation',dot:'#378ADD',bg:'#E6F1FB',earn:'1x10 at 15% BW per hand'},
+    {title:'Dips',sub:'Intermediate',dot:'#BA7517',bg:'#FAEEDA',earn:'1x10 strict bodyweight dips, full depth'},
+    {title:'Weighted dips',sub:'Intermediate - advanced',dot:'#993C1D',bg:'#FAECE7',earn:'1x5 at +20% BW added'},
+    {title:'Barbell bench OR Dips anchor',sub:'Performance anchor - choose one',dot:'#1D9E75',bg:'#E1F5EE',earn:'Beat load each block - both are equal anchors'},
+    {title:'Incline bench press',sub:'Bench variation',dot:'#085041',bg:'#9FE1CB',earn:'1x5 at 0.6x BW, rotate each block'},
+  ],
+  hpull:[
+    {title:'Single-arm DB row',sub:'Foundation',dot:'#378ADD',bg:'#E6F1FB',earn:'1x10 at 30% BW per arm'},
+    {title:'Cable row',sub:'Intermediate',dot:'#BA7517',bg:'#FAEEDA',earn:'1x5 at 50% BW stack, full retraction'},
+    {title:'Barbell row',sub:'Performance anchor',dot:'#1D9E75',bg:'#E1F5EE',earn:'Beat load each block'},
+    {title:'Meadows or Pendlay row',sub:'Advanced',dot:'#534AB7',bg:'#EEEDFE',earn:'Rotate when barbell row is anchored'},
+  ],
+  singleleg:[
+    {title:'Split squat',sub:'Foundation',dot:'#378ADD',bg:'#E6F1FB',earn:'1x10 each side at 15% BW per hand'},
+    {title:'BSS bodyweight',sub:'Intermediate',dot:'#BA7517',bg:'#FAEEDA',earn:'1x10 each side, pelvis level'},
+    {title:'BSS goblet hold',sub:'Intermediate',dot:'#993C1D',bg:'#FAECE7',earn:'1x5 each side at 25% BW goblet'},
+    {title:'BSS DBs at side',sub:'Intermediate',dot:'#7F77DD',bg:'#EEEDFE',earn:'1x5 each side at 50% BW total'},
+    {title:'BSS barbell',sub:'Performance anchor',dot:'#1D9E75',bg:'#E1F5EE',earn:'Beat load each block'},
+  ],
+};
+
+const FCHK=['Can brace and breathe under load','Hip hinge present - basic level','Squat with some depth and control','Plank 20+ seconds clean','No acute pain in primary patterns','Goblet squat 1x10 at 30% BW - form holds','DB RDL 1x10 at 35% BW total - neutral spine','DB bench 1x10 at 15% BW per hand - scapulae set','Single-arm row 1x10 at 30% BW - no hip drive','10 strict push-ups - chest to floor'];
+const PCHK=['1 strict pull-up','5 strict pull-ups','Back squat 1x5 at 1x BW','Deadlift 1x5 at 1.25x BW','Bench press 1x5 at 0.75x BW','Barbell row 1x5 at 0.75x BW strict','Overhead press 1x5 at 0.5x BW','BSS 1x5 each side at 50% BW total','20 strict push-ups'];
+
+const TIERS=[
+  {key:'found', label:'Foundational', color:'#185FA5', bg:'#E6F1FB'},
+  {key:'emerging', label:'Emerging athlete', color:'#BA7517', bg:'#FAEEDA'},
+  {key:'everyday', label:'Everyday athlete', color:'#0F6E56', bg:'#E1F5EE'},
+  {key:'elite', label:'Elite athlete', color:'#534AB7', bg:'#EEEDFE'},
+];
+
+const MOVEMENTS=[
+  {
+    pat:'Squat',
+    found:{ex:'Goblet squat', val:bw=>r25(bw*.30)+' kg', note:'1x10 - 30% BW - form gate'},
+    emerging:{ex:'Back squat', val:bw=>r25(bw*1.0)+' kg', note:'1x5 - 1x BW'},
+    everyday:{ex:'Back squat', val:bw=>r25(bw*1.5)+' kg', note:'1x3 - 1.5x BW'},
+    elite:{ex:'Back squat', val:bw=>r25(bw*2.0)+' kg', note:'1x1 - 2x BW'},
+  },
+  {
+    pat:'Hinge',
+    found:{ex:'DB RDL', val:bw=>r25(bw*.35)+' kg total', note:'1x10 - 35% BW total - form gate'},
+    emerging:{ex:'Conventional DL', val:bw=>r25(bw*1.3)+' kg', note:'1x5 - 1.3x BW'},
+    everyday:{ex:'Conventional DL', val:bw=>r25(bw*1.8)+' kg', note:'1x3 - 1.8x BW'},
+    elite:{ex:'Conventional DL', val:bw=>r25(bw*2.5)+' kg', note:'1x1 - 2.5x BW'},
+  },
+  {
+    pat:'Horizontal push',
+    found:{ex:'DB bench press', val:bw=>r25(bw*.15)+' kg each', note:'1x10 - 15% BW per hand - form gate'},
+    emerging:{ex:'Barbell bench', val:bw=>r25(bw*0.75)+' kg', note:'1x5 - 0.75x BW'},
+    everyday:{ex:'Barbell bench', val:bw=>r25(bw*1.2)+' kg', note:'1x3 - 1.2x BW'},
+    elite:{ex:'Barbell bench', val:bw=>r25(bw*1.5)+' kg', note:'1x1 - 1.5x BW'},
+  },
+  {
+    pat:'Vertical pull',
+    found:{ex:'Lat pulldown', val:bw=>r25(bw*.60)+' kg stack', note:'1x10 - 60% BW - form gate'},
+    emerging:{ex:'Pull-up', val:()=>'5 strict reps', note:'Dead hang - chin over bar'},
+    everyday:{ex:'Pull-up', val:()=>'10 strict reps', note:'1 set - dead hang - chin over bar'},
+    elite:{ex:'Weighted pull-up', val:bw=>'+'+r25(bw*0.3)+' kg for 1 rep', note:'1x1 - 0.3x BW added - strict'},
+  },
+];
+
+const PLD={
+  squat:{label:'Squat progression',rungs:[
+    {tier:'found',title:'Goblet squat',note:null,thr:{v:'1x10 at 30% bodyweight',n:'Top set - form holds across all 10 reps. Observed naturally in session.'},chks:['Depth at or below parallel on every rep','Knees track over toes - no caving','No forward trunk collapse under load'],next:'Pendulum squat machine'},
+    {tier:'inter',title:'Pendulum squat machine',note:null,thr:{v:'1x5 at 25% bodyweight on the machine',n:'Top set - form rung not a strength test - depppen'},chks:['Full depth consistent across all reps','Controlled descent - not dropping into the hole','Upright torso maintained throughout'],next:'Back squat'},
+    {tier:'perf',title:'Back squat',note:null,thr:{v:'1x5 at 1x bodyweight',n:'Primary strength benchmark - observed naturally on a top set'},chks:['Depth at or below parallel, consistent','Neutral spine - no rounding or excessive forward lean','Hips and shoulders rise together out of the hole'],next:'Front squat'},
+    {tier:'adv',title:'Front squat',note:null,thr:{v:'1x5 at 0.75x bodyweight',n:'High standard - front squat ceiling is lower than back squat'},chks:['Elbows stay high - rack position does not collapse','Upright torso under load throughout','Full depth without forward lean compensation'],next:null},
+  ]},
+  hinge:{label:'Hinge progression',rungs:[
+    {tier:'found',title:'DB Romanian DL',note:null,thr:{v:'1x10 at 35% bodyweight total (both DBs combined)',n:'Foundation strength gate - form holds across all 10 reps'},chks:['Hips push back to initiate - not a knee bend','Neutral spine from start to finish','Hamstring tension at the bottom - not lower back dominant'],next:'Hip thrust'},
+    {tier:'inter',title:'Hip thrust',note:null,thr:{v:'1x5 at 100% bodyweight on the bar',n:'Full hip extension on every rep of the top set'},chks:['Full hip extension locked at top - no half reps','Pelvis neutral at lockout - not tilted or overextended','Controlled lower - not dropping the weight'],next:'Barbell RDL'},
+    {tier:'inter',title:'Barbell RDL',note:null,thr:{v:'1x5 at 70% bodyweight',n:'Top set - bar path close to legs is the key signal'},chks:['Neutral spine maintained under barbell load','Bar stays within a few cm of legs on the way down','Hamstring tension - not lower back dominant'],next:'Trap bar DL'},
+    {tier:'inter',title:'Trap bar DL',note:null,thr:{v:'1x5 at 100% bodyweight',n:'Transition lift - builds confidence before conventional'},chks:['Full hip extension and lockout at top','Neutral spine start to finish','Hips and shoulders rise at the same rate'],next:'Conventional deadlift'},
+    {tier:'perf',title:'Conventional deadlift',note:null,thr:{v:'1x5 at 1.25x bodyweight',n:'Hinge benchmark - observed naturally on a heavy top set'},chks:['Neutral spine from setup to lockout - no rounding mid-pull','Hips do not rise faster than shoulders off the floor','Full lockout - hips through, standing tall'],next:null},
+  ]},
+  hpush:{label:'Horizontal push progression',rungs:[
+    {tier:'found',title:'DB bench press',note:'Push-up target: 10 strict reps (chest to floor, no sag) - performance target, not a progression gate',thr:{v:'1x10 at 15% bodyweight per hand',n:'Foundation strength gate - both DBs = 30% BW. Form holds across all 10 reps.'},chks:['Scapulae retracted and set - not shrugging throughout','Controlled descent - no dropping to the chest','Elbows at 45-75 degrees - not flaring wide'],next:'Barbell bench press'},
+    {tier:'perf',title:'Barbell bench press',note:null,thr:{v:'1x5 at 0.75x bodyweight',n:'Seen naturally on a heavy top set - no formal test needed'},chks:['Scapulae stay retracted throughout - not just at setup','Bar touches chest with control - no bounce','Consistent leg drive and foot position across the set'],next:'Incline bench press'},
+    {tier:'perf',title:'Incline bench press',note:null,thr:{v:'1x5 at 0.6x bodyweight',n:'Rotate in as variation - incline ceiling is naturally lower than flat'},chks:['30-45 degree incline - higher shifts load to shoulders','Same scapular position as flat bench','Controlled bar path to upper chest - not the neck'],next:null},
+  ]},
+  vpush:{label:'Vertical push progression',rungs:[
+    {tier:'found',title:'DB shoulder press',note:null,thr:{v:'1x10 at 20% bodyweight per hand',n:'Foundation gate - both DBs = 40% BW. Form holds across all 10 reps.'},chks:['Full lockout overhead - arms fully extended at top','Ribs down - no excessive lumbar arch','Controlled descent to roughly 90 degrees at the elbow'],next:'Landmine press'},
+    {tier:'inter',title:'Landmine press',note:null,thr:{v:'1x5 at 25% bodyweight on the bar',n:'Bridge lift - especially useful for shoulder-sensitive clients'},chks:['Core braced - no lateral lean into the press','Full extension at top of every rep','Smooth arc - pressing along the natural path of the bar'],next:'Barbell overhead press'},
+    {tier:'perf',title:'Barbell overhead press',note:null,thr:{v:'1x5 at 0.5x bodyweight',n:'Strict - no leg drive. Observed on a heavy top set naturally.'},chks:['Strict press only - glutes and core braced, no knee dip','Full lockout - bar directly overhead, not in front','Ribs stay down throughout'],next:'Push press'},
+    {tier:'adv',title:'Push press',note:null,thr:{v:'1x5 at 0.75x bodyweight',n:'Athletic movement - leg drive is intentional power, not compensation'},chks:['Single dip and drive - one smooth movement','Catch the bar at full lockout overhead','Eccentric is controlled - not dropping the bar'],next:null},
+  ]},
+  hpull:{label:'Horizontal pull progression',rungs:[
+    {tier:'found',title:'Single-arm DB row',note:null,thr:{v:'1x10 at 30% bodyweight per arm',n:'Foundation strength gate - form holds across all 10 reps'},chks:['Full retraction at top - elbow past the back every rep','No hip drive or rotation to complete the rep','Dead hang start - not swinging up from momentum'],next:'Cable row'},
+    {tier:'inter',title:'Cable row',note:null,thr:{v:'1x5 at 50% bodyweight on the stack',n:'Top set - constant tension keeps honest form'},chks:['Full retraction - handles to lower chest or stomach','No torso rocking - pull does not start with a lean back','Controlled return - resisting the cable throughout'],next:'Barbell row'},
+    {tier:'perf',title:'Barbell row',note:null,thr:{v:'1x5 at 0.75x bodyweight',n:'Strict standard - no hip drive. Observed naturally on a heavy top set.'},chks:['Bar to lower chest or stomach - full range every rep','Torso angle consistent - not rising across the set','Controlled eccentric - bar does not drop away'],next:'Meadows or Pendlay row'},
+    {tier:'adv',title:'Meadows or Pendlay row',note:null,thr:{v:'Meadows: 1x5 at 35% BW per arm. Pendlay: 1x5 at 0.75x BW',n:'Rotate in when barbell row is anchored - adds stimulus without replacing it'},chks:['Meadows: explosive concentric, full stretch at the bottom','Pendlay: bar comes to dead stop on floor each rep - no bounce','Both: full retraction and controlled tempo'],next:null},
+  ]},
+  vpull:{label:'Vertical pull progression',rungs:[
+    {tier:'found',title:'Lat pulldown',note:null,thr:{v:'1x10 at 60% bodyweight on the stack',n:'Foundation gate - lats initiating the pull is the key signal'},chks:['Lats initiate - not the biceps leading','Scapulae depress before the elbows bend','Bar to upper chest - full range, not a half pull'],next:'Banded pull-up'},
+    {tier:'inter',title:'Banded pull-up',note:null,thr:{v:'3x5 - dead hang start, chin clears bar on every rep',n:'3 sets of 5 is the gate - consistent across all three sets'},chks:['Dead hang start on every rep - no shortening the range','Chin clearly over the bar - not just reaching it','Controlled lower - not dropping from the top'],next:'Eccentric pull-up'},
+    {tier:'inter',title:'Eccentric pull-up',note:null,thr:{v:'3x3 - 3 to 5 second controlled lower on every rep',n:'Quality over quantity - 3 deliberate reps beats 5 rushed ones'},chks:['Jump or step to top - full chin over bar start position','3-5 second lower - timed and deliberate, not free-falling','Arms fully extended at the bottom before the next rep'],next:'Jumping pull-up'},
+    {tier:'inter',title:'Jumping pull-up',note:null,thr:{v:'3x3 - controlled from the top, slow lower each rep',n:'Leg drive gets over the bar - focus is owning the top and controlling the descent'},chks:['Jump gets chin clearly over the bar','Control from the top - no immediate dropping','Consistent 2-3 second lower each rep'],next:'Bodyweight pull-up'},
+    {tier:'perf',title:'Bodyweight pull-up',note:null,thr:{v:'1x5 - strict, dead hang, chin over bar',n:'The milestone. Observed naturally - when 5 feels easy, add load.'},chks:['Dead hang start on every rep - no shortened range','Chin over bar at top, arms fully straight at bottom','No kipping or momentum - strict throughout'],next:'Weighted pull-up'},
+    {tier:'adv',title:'Weighted pull-up',note:null,thr:{v:'1x5 with 10% bodyweight added',n:'Ongoing - load climbs each block. Same strict standard regardless of weight.'},chks:['Dead hang start - adding load does not shorten the range','Full chin over bar on every rep','Controlled tempo - not rushing through the hard part'],next:null},
+  ]},
+  unilateral:{label:'Unilateral lower progression',rungs:[
+    {tier:'found',title:'Split squat',note:null,thr:{v:'1x10 each side at 15% bodyweight per hand',n:'Foundation gate - form holds across all 10 reps. Both sides at the same standard.'},chks:['Front knee tracks over toes - not caving in','Consistent depth every rep - not shallowing as it gets harder','Trunk upright - not folding forward under fatigue'],next:'BSS bodyweight'},
+    {tier:'inter',title:'BSS - bodyweight',note:null,thr:{v:'1x10 each side bodyweight - both sides equal',n:'Form and stability gate - no load needed to progress from here'},chks:['Rear foot elevated and consistent throughout the set','Pelvis level - not tilting to either side','Both sides within one rep - asymmetry is a flag'],next:'BSS goblet hold'},
+    {tier:'inter',title:'BSS - goblet hold',note:null,thr:{v:'1x5 each side at 25% bodyweight goblet hold',n:'Top set - load held at chest as counter-balance'},chks:['Goblet position stays locked - not drifting forward','Depth consistent - not shallowing as load increases','No trunk collapse under the goblet weight'],next:'BSS DBs at side'},
+    {tier:'inter',title:'BSS - DBs at side',note:null,thr:{v:'1x5 each side at 50% bodyweight total (both DBs combined)',n:'The performance BSS benchmark - genuinely strong single-leg work'},chks:['Pelvis stays level under the heavier load','Depth consistent - load does not shorten the range','Both DBs hanging - not swinging or drifting'],next:'BSS barbell'},
+    {tier:'perf',title:'BSS - barbell',note:null,thr:{v:'1x5 each side at 60% bodyweight on the bar',n:'Highest load ceiling - ongoing. Beat previous block top set each cycle.'},chks:['Barbell position stable - not rolling or shifting','Same depth and pelvis standard as DBs','Confident and controlled - not surviving it'],next:null},
+    {tier:'sat',title:'Reverse lunge + walking lunge',note:null,thr:{v:'Rotate in when BSS engagement drops 2+ blocks',n:'Not a progression away from BSS - satellites to keep sessions fresh. BSS stays as anchor.'},chks:['Reverse lunge: controlled step back, front knee tracks','Walking lunge: continuous rhythm, smooth stride','Both: trunk upright and controlled throughout'],next:null},
+  ]},
+};
+
+const TM={found:{bar:'#378ADD',badge:'tf2',label:'Foundation'},inter:{bar:'#BA7517',badge:'ti2',label:'Intermediate'},perf:{bar:'#1D9E75',badge:'tp2',label:'Performance'},adv:{bar:'#534AB7',badge:'ta2',label:'Advanced'},sat:{bar:'#888780',badge:'ts2',label:'Satellite'}};
+
+function getColors(n){const p=[['#E6F1FB','#0C447C'],['#EEEDFE','#3C3489'],['#E1F5EE','#085041'],['#FAEEDA','#633806'],['#FAECE7','#712B13'],['#FBEAF0','#72243E']];let h=0;for(let c of n)h=(h*31+c.charCodeAt(0))%p.length;return p[h];}
+function initials(n){return n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}
+function flash(){const e=document.getElementById('sf');e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1500);}
+function loadState(){try{const d=localStorage.getItem(SK);if(d)S=JSON.parse(d);}catch(e){}renderList();popBWSel();calcT();}
+function saveState(){try{localStorage.setItem(SK,JSON.stringify(S));flash();}catch(e){}}
+
+function renderList(){
+  const el=document.getElementById('client-list');
+  if(!S.clients.length){el.innerHTML='<div style="text-align:center;padding:28px;color:var(--text-tertiary);font-size:12px"><i class="ti ti-users" style="font-size:22px;display:block;margin-bottom:8px;opacity:.4"></i>No clients yet</div>';return;}
+  el.innerHTML=S.clients.map(c=>{const[bg,fg]=getColors(c.name);return'<div class="cr'+(c.id===AID?' active':'')+'" onclick="selC(\''+c.id+'\')"><div class="cav" style="background:'+bg+';color:'+fg+'">'+initials(c.name)+'</div><div><div style="font-size:13px;font-weight:500;color:var(--text-primary)">'+c.name+'</div><div style="font-size:11px;color:var(--text-tertiary)">'+c.bw+'kg '+c.freq+'x/wk '+(c.tier==='performance'?'Performance':'Foundational')+'</div></div><i class="ti ti-chevron-right" style="font-size:13px;color:var(--text-tertiary);margin-left:auto"></i></div>';}).join('');
+}
+
+function selC(id){
+  AID=id;expPat=null;
+  const c=S.clients.find(x=>x.id===id);if(!c)return;
+  if(!c.prog)c.prog={};if(!c.weights)c.weights={};
+  PATS.forEach(p=>{if(c.prog[p]===undefined)c.prog[p]=0;});
+  renderList();
+  document.getElementById('client-profile').style.display='block';
+  const[bg,fg]=getColors(c.name);
+  const av=document.getElementById('p-av');av.style.cssText='background:'+bg+';color:'+fg;av.textContent=initials(c.name);
+  document.getElementById('p-name').textContent=c.name;
+  document.getElementById('p-sub').textContent=c.freq+' days/week '+( c.tier==='performance'?'Performance tier':'Foundational tier');
+  document.getElementById('p-bw2').textContent=c.bw+'kg';
+  document.getElementById('p-gbw').textContent=c.gbw?c.gbw+'kg':'Not set';
+  document.getElementById('p-freq').textContent=c.freq+'x/wk';
+  document.getElementById('e-gbw').value=c.gbw||'';
+  document.getElementById('p-tier').textContent=c.tier==='performance'?'Performance':'Foundational';
+  document.getElementById('p-block').textContent='Block '+(c.blockNum||1)+' Wk '+(c.week||1);
+  document.getElementById('e-week').value=c.week||1;
+  document.getElementById('e-bnum').value=c.blockNum||1;
+  document.getElementById('p-notes').value=c.notes||'';
+  document.getElementById('note-saved').textContent='';
+  renderTracker(c);
+  renderXP(c);
+}
+
+function renderTracker(c){
+  document.getElementById('pat-summary').innerHTML=PATS.map(pat=>{
+    const rungs=TL[pat];const cur=c.prog[pat]||0;
+    const rung=rungs[cur];const next=rungs[cur+1];
+    const pct=Math.round((cur/Math.max(rungs.length-1,1))*100);
+    const isExp=expPat===pat;
+    const w=cw(c.weights&&c.weights[pat],pat);
+    const wb=w?'<span style="font-size:11px;color:#1D9E75;font-weight:500;margin-left:4px">'+w.top+'kg</span>':'';
+    return '<div class="pc'+(isExp?' exp':'')+'" onclick="togExp(\''+pat+'\')"><div class="pc-head"><div style="display:flex;align-items:center;gap:5px"><i class="ti '+PI[pat]+'" style="font-size:13px;color:var(--text-tertiary)"></i><span class="pc-title">'+PL[pat]+'</span>'+wb+'</div><i class="ti ti-chevron-down pc-chev"></i></div><div style="font-size:12px;font-weight:500;margin-bottom:2px;color:'+rung.dot+'">'+rung.title+'</div><div style="font-size:11px;color:var(--text-tertiary);margin-bottom:5px;line-height:1.4">'+(next?'Next: '+next.title:'At ceiling - beat the load')+'</div><div style="display:flex;align-items:center;gap:6px"><div class="pbw"><div class="pbf" style="width:'+pct+'%"></div></div><span style="font-size:11px;color:var(--text-tertiary);white-space:nowrap">'+(cur+1)+'/'+rungs.length+'</span></div><div class="le">'+(isExp?buildTL(pat,c):'')+'</div></div>';
+  }).join('');
+  // Render weight logs for expanded pattern
+  var c2=S.clients.find(function(x){return x.id===AID;});
+  if(c2&&expPat){
+    setTimeout(function(){
+      var wb=document.querySelector('#pat-summary .wb');
+      if(wb)renderWeightLog(expPat,wb,c2);
+    },0);
+  }
+}
+
+function buildTL(pat,c){
+  const rungs=TL[pat];const cur=c.prog[pat]||0;
+  const sw=c.weights&&c.weights[pat]?c.weights[pat]:'';
+  const w=cw(sw,pat);const bw=isBW(pat);
+  const wblock='<div class="wb" onclick="event.stopPropagation()"><div class="wbr"><span class="wbl">Today top set</span><div class="wbi"><input type="number" id="w-'+pat+'" min="0" step="2.5" value="'+sw+'" placeholder="kg" oninput="updW(\''+pat+'\',this.value)"> <span style="font-size:11px;color:var(--text-tertiary)">kg</span></div></div>'+(w?'<div class="wbd"></div><div class="cr2"><span class="crl">Back off (80%)</span><span class="crv cbo">'+w.bo+' kg</span></div><div class="cr2"><span class="crl">Next session target</span><span class="crv cnx">'+w.next+' kg</span></div><div class="cr2"><span class="crl">Next session back off</span><span class="crv" style="color:var(--text-secondary)">'+w.nbo+' kg</span></div><div class="cn">+'+jkg(pat)+'kg jump back off at 80%</div>':'<div style="font-size:11px;color:var(--text-tertiary);margin-top:4px">Enter today top set to see calculations</div>')+'</div>';
+  return rungs.map((r,i)=>{
+    const isCur=i===cur;
+    const ds=i<cur?'border-color:'+r.dot+';background:'+r.dot:isCur?'border-color:'+r.dot+';background:'+r.bg:'border-color:var(--bs);background:transparent';
+    return '<div class="rung"><div class="rll"><div class="rld" style="'+ds+'">'+(i<cur?'<i class="ti ti-check" style="font-size:7px;color:#fff;display:block;text-align:center;line-height:8px;margin-top:.5px"></i>':'')+'</div><div class="rln" style="background:'+(i<cur?r.dot:'var(--bt)')+'"></div></div><div class="rlb" style="'+(isCur?'background:var(--bg-secondary);border-radius:var(--rmd);padding:6px 8px 8px 8px;margin-left:-2px':'')+'"><div class="rlt" style="color:'+(isCur?r.dot:'var(--text-tertiary)')+'">'+r.title+'</div><div class="rls" style="color:'+(isCur?r.dot:'var(--text-tertiary)')+';font-size:11px;margin-bottom:3px">'+r.sub+'</div>'+(isCur?(!bw?wblock:'')+'<div class="rle" style="margin-top:6px"><strong>Earns next:</strong> '+r.earn+'</div><div class="mb">'+(i<rungs.length-1?'<button class="mbt up" onclick="mvUp(\''+pat+'\',event)"><i class="ti ti-arrow-up" style="font-size:10px"></i> Move up</button>':'')+(i>0?'<button class="mbt" onclick="mvDn(\''+pat+'\',event)"><i class="ti ti-arrow-down" style="font-size:10px"></i> Back</button>':'')+'</div>':i<cur?'<div style="font-size:11px;color:var(--text-tertiary)">Completed</div>':'<div style="font-size:11px;color:var(--text-tertiary)">'+r.earn+'</div>')+'</div></div>';
+  }).join('');
+}
+
+function getTierTargets(pat,bw){
+  function r(n){return Math.round(n/2.5)*2.5;}
+  var m={
+    squat:[{l:'Emerging',v:r(bw*1.0),r:'1x5'},{l:'Everyday',v:r(bw*1.5),r:'1x3'},{l:'Elite',v:r(bw*2.0),r:'1x1'}],
+    hinge:[{l:'Emerging',v:r(bw*1.3),r:'1x5'},{l:'Everyday',v:r(bw*1.8),r:'1x3'},{l:'Elite',v:r(bw*2.5),r:'1x1'}],
+    hpush:[{l:'Emerging',v:r(bw*0.75),r:'1x5'},{l:'Everyday',v:r(bw*1.2),r:'1x3'},{l:'Elite',v:r(bw*1.5),r:'1x1'}],
+    vpush:[{l:'Emerging',v:r(bw*0.4),r:'1x5'},{l:'Everyday',v:r(bw*0.5),r:'1x3'},{l:'Elite',v:r(bw*0.75),r:'1x1'}],
+    hpull:[{l:'Emerging',v:r(bw*0.5),r:'1x5'},{l:'Everyday',v:r(bw*0.75),r:'1x3'},{l:'Elite',v:r(bw*1.0),r:'1x1'}],
+    vpull:[{l:'Emerging',v:null,r:'5 strict pull-ups'},{l:'Everyday',v:null,r:'10 strict pull-ups'},{l:'Elite',v:null,r:'+10% BW for 1 rep'}],
+    singleleg:[{l:'Emerging',v:r(bw*0.25),r:'1x5 each'},{l:'Everyday',v:r(bw*0.5),r:'1x3 each'},{l:'Elite',v:r(bw*0.6),r:'1x1 each'}],
+  };
+  return m[pat]||[];
+}
+
+function getProgThreshold(pat,rungIdx,bw){
+  function r(n){return Math.round(n/2.5)*2.5;}
+  var w={squat:[r(bw*0.3),r(bw*0.3),null,null],hinge:[r(bw*0.35),r(bw*1.0),r(bw*0.7),r(bw*1.0),null],vpush:[r(bw*0.2),r(bw*0.25),null,null],vpull:[r(bw*0.6),null,null,null,null],hpush:[r(bw*0.15),null,r(bw*0.20),null,null],hpull:[r(bw*0.3),r(bw*0.5),null,null],singleleg:[r(bw*0.15),null,r(bw*0.25),r(bw*0.5),null]};
+  var rp={squat:['1x10','1x5',null,null],hinge:['1x10','1x5','1x5','1x5',null],vpush:['1x10','1x5',null,null],vpull:['1x10','3x5','3x3 each','1x5',null],hpush:['1x10',null,'1x5',null,null],hpull:['1x10','1x5',null,null],singleleg:['1x10 each',null,'1x5 each','1x5 each',null]};
+  var wArr=w[pat];var rArr=rp[pat];
+  if(!wArr||rungIdx>=wArr.length)return null;
+  return{weight:wArr[rungIdx],reps:rArr?rArr[rungIdx]:null};
+}
+
+function makeTierBox(pat,c){
+  var bw=c.gbw||c.bw||75;
+  var tgts=getTierTargets(pat,bw);
+  if(!tgts.length)return '';
+  var COLS={Emerging:{color:'#BA7517',bg:'#FAEEDA'},Everyday:{color:'#0F6E56',bg:'#E1F5EE'},Elite:{color:'#534AB7',bg:'#EEEDFE'}};
+  var html='<div style="margin-top:8px;padding-top:8px;border-top:0.5px solid var(--bt)"><div style="font-size:10px;font-weight:500;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px">Athlete tier targets</div>';
+  tgts.forEach(function(t){
+    var col=COLS[t.l]||{color:'#888780',bg:'#F1EFE8'};
+    html+='<div style="display:flex;align-items:center;gap:8px;padding:5px 8px;background:'+col.bg+';border-radius:var(--rmd);margin-bottom:4px"><span style="font-size:10px;font-weight:500;color:'+col.color+';min-width:72px">'+t.l+'</span>';
+    if(t.v){html+='<span style="font-size:13px;font-weight:500;color:'+col.color+'">'+t.v+' kg</span><span style="font-size:11px;color:var(--text-secondary);margin-left:3px">'+t.r+'</span>';}
+    else{html+='<span style="font-size:12px;font-weight:500;color:'+col.color+'">'+t.r+'</span>';}
+    html+='</div>';
+  });
+  html+='</div>';
+  return html;
+}
+
+function makeProgBox(thr,dot,bg){
+  if(!thr||(!thr.weight&&!thr.reps))return '';
+  var val=thr.weight?'<div style="font-size:14px;font-weight:500;color:'+dot+'">'+thr.weight+' kg <span style="font-size:11px;font-weight:400;color:var(--text-secondary)">'+(thr.reps||'')+'</span></div>':'<div style="font-size:13px;font-weight:500;color:'+dot+'">'+(thr.reps||'')+'</div>';
+  return '<div style="background:'+bg+';border:0.5px solid '+dot+';border-radius:var(--rmd);padding:7px 10px;margin-bottom:6px;margin-top:4px"><div style="font-size:10px;font-weight:500;color:'+dot+';text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px">Progression target</div>'+val+'<div style="font-size:11px;color:var(--text-secondary);margin-top:2px">Hit this cleanly - then move up</div></div>';
+}
+
+function makeWB(pat,sw,w){
+  var d=document.createElement('div');d.className='wb';
+  d.setAttribute('onclick','event.stopPropagation()');
+  var row=document.createElement('div');row.className='wbr';
+  var lbl=document.createElement('span');lbl.className='wbl';lbl.textContent='Today top set';
+  var wrap=document.createElement('div');wrap.className='wbi';
+  var inp=document.createElement('input');
+  inp.type='number';inp.id='w-'+pat;inp.min='0';inp.step='2.5';inp.value=sw||'';inp.placeholder='kg';
+  inp.setAttribute('onclick','event.stopPropagation()');
+  inp.setAttribute('oninput','updW("'+pat+'",this.value)');
+  var kg=document.createElement('span');kg.style.cssText='font-size:11px;color:var(--text-tertiary)';kg.textContent='kg';
+  wrap.appendChild(inp);wrap.appendChild(kg);
+  // Reps input
+  var repwrap=document.createElement('div');repwrap.className='wbi';repwrap.style.marginLeft='8px';
+  var repinp=document.createElement('input');
+  repinp.type='number';repinp.id='r-'+pat;repinp.min='1';repinp.max='30';repinp.placeholder='reps';
+  repinp.style.cssText='width:60px;font-size:12px;height:28px;border-radius:var(--rmd);border:0.5px solid var(--bs);padding:0 8px;background:var(--bg-primary);color:var(--text-primary);text-align:center';
+  repinp.setAttribute('onclick','event.stopPropagation()');
+  var replbl=document.createElement('span');replbl.style.cssText='font-size:11px;color:var(--text-tertiary);margin-left:4px';replbl.textContent='reps';
+  repwrap.appendChild(repinp);repwrap.appendChild(replbl);
+  // Log button
+  var savebtn=document.createElement('button');
+  savebtn.className='abtn';
+  savebtn.style.cssText='height:28px;font-size:11px;padding:0 10px;margin-left:6px;flex-shrink:0';
+  savebtn.textContent='Log';
+  savebtn.setAttribute('onclick','event.stopPropagation();logWeight("'+pat+'",document.getElementById("w-'+pat+'").value,document.getElementById("r-'+pat+'").value,this)');
+  row.appendChild(lbl);row.appendChild(wrap);row.appendChild(repwrap);row.appendChild(savebtn);d.appendChild(row);
+  if(w){
+    var dv=document.createElement('div');dv.className='wbd';d.appendChild(dv);
+    var rows2=[['Back off (80%)',w.bo+' kg','cbo'],['Next session target',w.next+' kg','cnx'],['Next back off',w.nbo+' kg','']];
+    rows2.forEach(function(rd){
+      var rr=document.createElement('div');rr.className='cr2';
+      var s1=document.createElement('span');s1.className='crl';s1.textContent=rd[0];
+      var s2=document.createElement('span');s2.className='crv'+(rd[2]?' '+rd[2]:'');s2.textContent=rd[1];
+      if(!rd[2])s2.style.color='var(--text-secondary)';
+      rr.appendChild(s1);rr.appendChild(s2);d.appendChild(rr);
+    });
+    var n=document.createElement('div');n.className='cn';n.textContent='+'+jkg(pat)+'kg jump - back off at 80%';d.appendChild(n);
+  }else{
+    var h=document.createElement('div');h.style.cssText='font-size:11px;color:var(--text-tertiary);margin-top:4px';h.textContent='Enter today top set to see calculations';d.appendChild(h);
+  }
+  return d.outerHTML;
+}
+
+var ANCHOR_RUNGS=['Back squat','Conventional deadlift','Barbell OHP','Bodyweight pull-up','Weighted pull-up','Barbell bench OR Dips anchor','Barbell row','BSS DBs at side','BSS barbell'];
+
+function buildTL(pat,c){
+  var rungs=TL[pat];var cur=c.prog[pat]||0;
+  var sw=c.weights&&c.weights[pat]?c.weights[pat]:'';
+  var w=cw(sw,pat);var bwPat=isBW(pat);
+  return rungs.map(function(r,i){
+    var isCur=i===cur;
+    var ds=i<cur?'border-color:'+r.dot+';background:'+r.dot:isCur?'border-color:'+r.dot+';background:'+r.bg:'border-color:var(--bs);background:transparent';
+    var body='';
+    if(isCur){
+      var bw=c.gbw||c.bw||75;
+      if(i<rungs.length-1){body+=makeProgBox(getProgThreshold(pat,i,bw),r.dot,r.bg);}
+      if(!bwPat){body+=makeWB(pat,sw,w);}
+      if(ANCHOR_RUNGS.indexOf(r.title)>=0){body+=makeTierBox(pat,c);}
+      body+='<div class="rle" style="margin-top:6px"><strong>Earns next:</strong> '+r.earn+'</div>';
+      var mb=document.createElement('div');mb.className='mb';
+      if(i<rungs.length-1){body+='<button class="mbt up" data-pat="'+pat+'" onclick="event.stopPropagation();mvUp(this.dataset.pat,event)"><i class="ti ti-arrow-up" style="font-size:10px"></i> Move up</button>';}
+      if(i>0){body+='<button class="mbt" data-pat="'+pat+'" onclick="event.stopPropagation();mvDn(this.dataset.pat,event)"><i class="ti ti-arrow-down" style="font-size:10px"></i> Back</button>';}
+    }else{
+      body='<div style="font-size:11px;color:var(--text-tertiary)">'+(i<cur?'Completed':r.earn)+'</div>';
+    }
+    return '<div class="rung"><div class="rll"><div class="rld" style="'+ds+'">'+(i<cur?'<i class="ti ti-check" style="font-size:7px;color:#fff;display:block;text-align:center;line-height:8px;margin-top:.5px"></i>':'')+'</div><div class="rln" style="background:'+(i<cur?r.dot:'var(--bt)')+'"></div></div><div class="rlb" onclick="event.stopPropagation()" style="'+(isCur?'background:var(--bg-secondary);border-radius:var(--rmd);padding:6px 8px 8px 8px;margin-left:-2px':'')+'"><div class="rlt" style="color:'+(isCur?r.dot:'var(--text-tertiary)')+'">'+r.title+'</div><div class="rls" style="color:'+(isCur?r.dot:'var(--text-tertiary)')+';font-size:11px;margin-bottom:3px">'+r.sub+'</div>'+body+'</div></div>';
+  }).join('');
+}
+
+var XP_LEVELS=[{level:1,title:'Beginner',xpNeeded:0,color:'#888780',bg:'#F1EFE8'},{level:2,title:'Foundational',xpNeeded:50,color:'#185FA5',bg:'#E6F1FB'},{level:3,title:'Emerging',xpNeeded:150,color:'#BA7517',bg:'#FAEEDA'},{level:4,title:'Everyday',xpNeeded:300,color:'#0F6E56',bg:'#E1F5EE'},{level:5,title:'Elite',xpNeeded:500,color:'#534AB7',bg:'#EEEDFE'}];
+var XP_MAX={squat:100,hinge:100,vpush:60,vpull:80,hpush:70,hpull:60,singleleg:70};
+var XP_PATS=['squat','hinge','vpush','vpull','hpush','hpull','singleleg'];
+var XP_NAMES={squat:'Squat',hinge:'Hinge',vpush:'V push',vpull:'V pull',hpush:'H push',hpull:'H pull',singleleg:'Single leg'};
+
+function getPatXP(c,pat){
+  var prog=(c.prog||{})[pat]||0;var rungs=TL[pat]?TL[pat].length:4;
+  var rungXP=(prog/Math.max(rungs-1,1))*(XP_MAX[pat]*0.7);
+  var w=(c.weights||{})[pat]||0;var bw=c.gbw||c.bw||75;var wXP=0;
+  if(w>0){var tops={squat:bw*2.0,hinge:bw*2.5,hpush:bw*1.5,vpush:bw*0.75,hpull:bw*1.0,vpull:12,singleleg:bw*0.6};var top=tops[pat];if(top)wXP=Math.min(XP_MAX[pat]*0.3,(w/top)*XP_MAX[pat]*0.3);}
+  return Math.round(rungXP+wXP);
+}
+
+function renderXP(c){
+  var el=document.getElementById('xp-card');if(!el)return;
+  el.style.display='block';
+  var total=XP_PATS.reduce(function(s,p){return s+getPatXP(c,p);},0);
+  var cur=XP_LEVELS[0];
+  for(var i=0;i<XP_LEVELS.length;i++){if(total>=XP_LEVELS[i].xpNeeded)cur=XP_LEVELS[i];}
+  var next=null;for(var j=0;j<XP_LEVELS.length;j++){if(total<XP_LEVELS[j].xpNeeded){next=XP_LEVELS[j];break;}}
+  var pct=next?Math.round(((total-cur.xpNeeded)/(next.xpNeeded-cur.xpNeeded))*100):100;
+  var sorted=XP_PATS.map(function(p){return{pat:p,pct:Math.round((getPatXP(c,p)/XP_MAX[p])*100)};}).sort(function(a,b){return b.pct-a.pct;});
+  var strongest=sorted[0];var weakest=sorted[sorted.length-1];
+  var html='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div><div style="font-size:11px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.04em;font-weight:500;margin-bottom:3px">Current level</div><div style="font-size:20px;font-weight:500;color:'+cur.color+'">'+cur.title+'</div></div><div style="text-align:right"><div style="font-size:11px;color:var(--text-tertiary);margin-bottom:3px">Total XP</div><div style="font-size:18px;font-weight:500;color:var(--text-primary)">'+total+'</div></div></div>';
+  html+='<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:11px;color:var(--text-tertiary)">'+cur.title+'</span>';
+  html+=next?'<span style="font-size:11px;color:var(--text-tertiary)">'+next.title+'</span>':'<span style="font-size:11px;color:'+cur.color+'">Max level</span>';
+  html+='</div><div style="height:12px;background:var(--bg-secondary);border-radius:6px;overflow:hidden;margin-bottom:5px"><div style="height:100%;width:'+pct+'%;background:'+cur.color+';border-radius:6px"></div></div>';
+  html+='<div style="font-size:11px;color:var(--text-tertiary);margin-bottom:14px">';
+  html+=next?(total-cur.xpNeeded)+' / '+(next.xpNeeded-cur.xpNeeded)+' XP to '+next.title:'Elite level reached';
+  html+='</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px">';
+  XP_PATS.forEach(function(p){
+    var pct2=Math.round((getPatXP(c,p)/XP_MAX[p])*100);var bc=pct2>=80?'#0F6E56':pct2>=50?'#BA7517':'#185FA5';
+    html+='<div><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;color:var(--text-secondary)">'+XP_NAMES[p]+'</span><span style="font-size:11px;font-weight:500;color:'+bc+'">'+pct2+'%</span></div><div style="height:5px;background:var(--bg-secondary);border-radius:3px;overflow:hidden"><div style="height:100%;width:'+pct2+'%;background:'+bc+';border-radius:3px"></div></div></div>';
+  });
+  html+='</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">';
+  html+='<div style="background:#E1F5EE;border-radius:var(--rmd);padding:8px 10px"><div style="font-size:10px;font-weight:500;color:#085041;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px">Strongest</div><div style="font-size:13px;font-weight:500;color:#0F6E56">'+XP_NAMES[strongest.pat]+'</div><div style="font-size:11px;color:#1D9E75">'+strongest.pct+'% of max XP</div></div>';
+  html+='<div style="background:#FAEEDA;border-radius:var(--rmd);padding:8px 10px"><div style="font-size:10px;font-weight:500;color:#633806;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px">Focus area</div><div style="font-size:13px;font-weight:500;color:#BA7517">'+XP_NAMES[weakest.pat]+'</div><div style="font-size:11px;color:#BA7517">'+weakest.pct+'% of max XP</div></div></div>';
+  el.innerHTML=html;
+}
+
+function exportData(){
+  var data=JSON.stringify(S,null,2);var blob=new Blob([data],{type:'application/json'});var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;var now=new Date();
+  a.download='pt-coaching-'+now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate()+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+
+function importData(input){
+  var file=input.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var parsed=JSON.parse(e.target.result);
+      if(!parsed.clients||!Array.isArray(parsed.clients)){alert('Invalid backup file.');return;}
+      if(!confirm('This will replace all current data. Continue?'))return;
+      S=parsed;saveState();renderList();document.getElementById('client-profile').style.display='none';AID=null;
+      alert('Restored - '+S.clients.length+' clients loaded.');
+    }catch(err){alert('Could not read file.');}
+  };
+  reader.readAsText(file);input.value='';
+}
+
+function logWeight(pat, wval, rval, btn){
+  var n = parseFloat(wval);
+  var r = parseInt(rval);
+  if(!n || n <= 0){ alert('Enter a weight first.'); return; }
+  var c = S.clients.find(function(x){ return x.id === AID; });
+  if(!c) return;
+  if(!c.weights) c.weights = {};
+  c.weights[pat] = n;
+  // Store log entry
+  if(!c.weightLog) c.weightLog = {};
+  if(!c.weightLog[pat]) c.weightLog[pat] = [];
+  var now = new Date();
+  var dateStr = now.getDate()+'/'+(now.getMonth()+1)+'/'+now.getFullYear();
+  c.weightLog[pat].unshift({w:n, r:r||null, date:dateStr});
+  if(c.weightLog[pat].length > 10) c.weightLog[pat] = c.weightLog[pat].slice(0,10);
+  saveState();
+  renderXP(c);
+  // Button confirmation
+  var orig = btn.textContent;
+  btn.textContent = 'Saved';
+  btn.style.color = '#1D9E75';
+  btn.style.borderColor = '#1D9E75';
+  setTimeout(function(){ btn.textContent=orig; btn.style.color=''; btn.style.borderColor=''; }, 1500);
+  // Update calc rows
+  var w = cw(n, pat);
+  var block = btn.closest('.wb');
+  if(!block) return;
+  var div = block.querySelector('.wbd');
+  var rows = block.querySelectorAll('.cr2');
+  var note = block.querySelector('.cn');
+  if(w){
+    if(!div){ div=document.createElement('div');div.className='wbd';btn.closest('.wbr').after(div); }
+    var labels=['Back off (80%)','Next session target','Next session back off'];
+    var vals=[w.bo+' kg',w.next+' kg',w.nbo+' kg'];
+    var cls=['cbo','cnx',''];
+    if(rows.length===3){
+      rows.forEach(function(ro,i){
+        ro.querySelector('.crl').textContent=labels[i];
+        var v=ro.querySelector('.crv');v.textContent=vals[i];
+        v.className='crv '+(cls[i]||'');
+        if(i===2)v.style.color='var(--text-secondary)';
+      });
+    }
+    if(note) note.textContent='+'+jkg(pat)+'kg jump - back off at 80%';
+  }
+  // Refresh log display
+  renderWeightLog(pat, block, c);
+}
+
+function renderWeightLog(pat, block, c){
+  if(!block) return;
+  var existing = block.querySelector('.wlog');
+  if(existing) existing.remove();
+  var log = c.weightLog && c.weightLog[pat] ? c.weightLog[pat] : [];
+  if(!log.length) return;
+  var div = document.createElement('div');
+  div.className = 'wlog';
+  div.style.cssText = 'margin-top:8px;padding-top:8px;border-top:0.5px solid var(--bt)';
+  var title = document.createElement('div');
+  title.style.cssText = 'font-size:10px;font-weight:500;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px';
+  title.textContent = 'Recent logs';
+  div.appendChild(title);
+  log.forEach(function(entry){
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:0.5px solid var(--bt);font-size:12px';
+    var repColor = entry.r ? (entry.r>=10?'#0F6E56':entry.r>=6?'#BA7517':'#185FA5') : 'var(--text-tertiary)';
+    row.innerHTML = '<span style="color:var(--text-tertiary);font-size:11px;min-width:70px">'+entry.date+'</span>'
+      +'<span style="font-weight:500;color:var(--text-primary);flex:1">'+entry.w+' kg</span>'
+      +(entry.r?'<span style="font-weight:500;color:'+repColor+'">'+entry.r+' reps</span>':'<span style="color:var(--text-tertiary);font-size:11px">no reps</span>');
+    div.appendChild(row);
+  });
+  block.appendChild(div);
+}
+
+function updW(pat,val){
+  const c=S.clients.find(x=>x.id===AID);if(!c)return;
+  if(!c.weights)c.weights={};
+  const n=parseFloat(val);c.weights[pat]=(!isNaN(n)&&n>0)?n:null;
+  const w=cw(c.weights[pat],pat);
+  const inp=document.getElementById('w-'+pat);if(!inp)return;
+  const block=inp.closest('.wb');if(!block)return;
+  let div=block.querySelector('.wbd');
+  const rows=block.querySelectorAll('.cr2');const note=block.querySelector('.cn');
+  if(w){
+    if(!div){div=document.createElement('div');div.className='wbd';inp.closest('.wbr').after(div);}
+    const labels=['Back off (80%)','Next session target','Next session back off'];
+    const vals=[w.bo+' kg',w.next+' kg',w.nbo+' kg'];const cls=['cbo','cnx',''];
+    if(rows.length===3){rows.forEach((r,i)=>{r.querySelector('.crl').textContent=labels[i];const v=r.querySelector('.crv');v.textContent=vals[i];v.className='crv '+(cls[i]||'');if(i===2)v.style.color='var(--text-secondary)';});}
+    if(note)note.textContent='+'+jkg(pat)+'kg jump back off at 80%';
+  }else{rows.forEach(r=>r.querySelector('.crv').textContent='-');}
+  saveState();
+  const ac=S.clients.find(x=>x.id===AID);if(ac)renderXP(ac);
+}
+
+function togExp(pat){expPat=expPat===pat?null:pat;const c=S.clients.find(x=>x.id===AID);if(c)renderTracker(c);}
+function mvUp(pat,e){e.stopPropagation();const c=S.clients.find(x=>x.id===AID);if(!c)return;if(c.prog[pat]<TL[pat].length-1){c.prog[pat]++;if(c.weights)c.weights[pat]=null;saveState();renderTracker(c);renderXP(c);}}
+function mvDn(pat,e){e.stopPropagation();const c=S.clients.find(x=>x.id===AID);if(!c)return;if(c.prog[pat]>0){c.prog[pat]--;if(c.weights)c.weights[pat]=null;saveState();renderTracker(c);renderXP(c);}}
+
+function addClient(){
+  const name=document.getElementById('nn').value.trim();
+  const bw=parseFloat(document.getElementById('nb2').value)||75;
+  const freq=parseInt(document.getElementById('nf').value)||3;
+  const tier=document.getElementById('nt').value;
+  if(!name)return;
+  const gbw=parseFloat(document.getElementById('nb3').value)||null;
+  const id='c'+Date.now();
+  S.clients.push({id,name,bw,gbw,freq,tier,week:1,blockNum:1,notes:'',checks:{},prog:{},weights:{}});
+  document.getElementById('nn').value='';document.getElementById('nb2').value='';document.getElementById('nb3').value='';
+  renderList();popBWSel();saveState();selC(id);
+}
+function deleteClient(){
+  if(!AID)return;if(!confirm('Remove this client?'))return;
+  S.clients=S.clients.filter(c=>c.id!==AID);AID=null;
+  document.getElementById('client-profile').style.display='none';
+  renderList();popBWSel();saveState();
+}
+function quickSave(){
+  const c=S.clients.find(x=>x.id===AID);if(!c)return;
+  c.week=parseInt(document.getElementById('e-week').value)||1;
+  c.blockNum=parseInt(document.getElementById('e-bnum').value)||1;
+  const gbwVal=parseFloat(document.getElementById('e-gbw').value);
+  c.gbw=(!isNaN(gbwVal)&&gbwVal>0)?gbwVal:null;
+  document.getElementById('p-block').textContent='Block '+c.blockNum+' Wk '+c.week;
+  document.getElementById('p-gbw').textContent=c.gbw?c.gbw+'kg':'Not set';
+  saveState();
+  calcT();
+}
+function noteTimer(){clearTimeout(noteT);noteT=setTimeout(saveNote,1500);}
+function saveNote(){
+  const c=S.clients.find(x=>x.id===AID);if(!c)return;
+  c.notes=document.getElementById('p-notes').value;
+  document.getElementById('note-saved').textContent='Saved';
+  setTimeout(()=>{const el=document.getElementById('note-saved');if(el)el.textContent='';},2000);
+  saveState();
+}
+function popBWSel(){
+  document.getElementById('bw-sel').innerHTML='<option value="">Manual</option>'+S.clients.map(c=>'<option value="'+c.id+'">'+c.name+(c.gbw?' - goal '+c.gbw+'kg':' - '+c.bw+'kg')+'</option>').join('');
+}
+function loadClientBW(){
+  const id=document.getElementById('bw-sel').value;
+  const c=S.clients.find(x=>x.id===id);
+  if(c){document.getElementById('bw-calc').value=c.gbw||c.bw;calcT();
+  const note=document.getElementById('bw-note');
+  if(note)note.textContent=c.gbw?'Using goal BW ('+c.gbw+'kg). Current BW: '+c.bw+'kg':'No goal BW set - using current BW ('+c.bw+'kg)';}
+}
+function calcT(){
+  const bw=parseFloat(document.getElementById('bw-calc').value)||80;
+  const el=document.getElementById('tiers-content');
+  if(!el)return;
+  el.innerHTML=MOVEMENTS.map(m=>{
+    return '<div class="mv-card">'+
+      '<div class="mv-head">'+m.pat+'</div>'+
+      '<div class="mv-row">'+
+        TIERS.map(t=>{
+          const d=m[t.key];
+          return '<div class="mv-cell">'+
+            '<div class="mv-tier-label" style="color:'+t.color+';background:'+t.bg+'">'+t.label+'</div>'+
+            '<div class="mv-ex">'+d.ex+'</div>'+
+            '<div class="mv-val" style="color:'+t.color+'">'+d.val(bw)+'</div>'+
+            '<div class="mv-note">'+d.note+'</div>'+
+          '</div>';
+        }).join('')+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+
+function renderProg(pat){
+  const data=PLD[pat];
+  document.getElementById('pat-content').innerHTML='<div class="cf"><div class="ch">'+data.label+'</div>'+data.rungs.map(r=>{
+    const tm=TM[r.tier]||TM.found;
+    return '<div class="pr"><div class="pb" style="background:'+tm.bar+'"></div><div class="pi"><div class="tb '+tm.badge+'">'+tm.label+'</div><div class="ptit">'+r.title+'</div>'+(r.note?'<div class="pnote">'+r.note+'</div>':'')+'<div class="tbox"><div class="bl"><i class="ti ti-target" style="font-size:13px"></i>Threshold to progress</div><div class="tv">'+r.thr.v+'</div><div class="tn">'+r.thr.n+'</div></div><div class="bl"><i class="ti ti-checks" style="font-size:13px"></i>Readiness - all must be present on the top set</div><div class="cl2">'+r.chks.map(c=>'<div class="cr3"><i class="ti ti-circle-check ck"></i><span>'+c+'</span></div>').join('')+'</div></div></div>'+(r.next?'<div class="ar"><i class="ti ti-arrow-down" style="font-size:13px;color:var(--text-tertiary)"></i><span class="al">Next:</span><span class="an">'+r.next+'</span></div>':'');
+  }).join('')+'</div>';
+}
+
+
+function showPat(pat,btn){
+  document.querySelectorAll('#pat-tabs .ptab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');renderProg(pat);
+}
+function showBlock(id,btn){
+  document.querySelectorAll('#block-tabs .ptab').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  document.querySelectorAll('#bvol,#bstr,#brule,#blayout').forEach(function(s){s.classList.remove('on');});
+  document.getElementById(id).classList.add('on');
+}
+
+function showSec(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');btn.classList.add('on');
+}
+function showFreq(id,btn){
+  document.querySelectorAll('#f2,#f3,#f4,#f5').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('#freq-tabs .ptab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');btn.classList.add('on');
+}
+loadState();renderProg('squat');
+</script>
+</body>
+</html>
